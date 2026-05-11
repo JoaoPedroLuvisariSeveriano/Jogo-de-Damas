@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo de Damas Online</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TELA 1: Entrada (nome + aguardar)-->
+  <div id="tela-entrada" class="tela ativa">
+    <div class="lobby-card">
+      <h1>♟ Damas Online</h1>
+      <p class="subtitle">Sala para 2 jogadores</p>
+
+      <div id="form-nome">
+        <input id="input-nome" type="text" placeholder="Seu nome..." maxlength="20" autocomplete="off">
+        <button id="btn-entrar">Entrar na sala</button>
+      </div>
+
+      <div id="status-lobby" class="status-lobby oculto">
+        <div class="spinner"></div>
+        <span id="msg-lobby">Aguardando o segundo jogador...</span>
+      </div>
+
+      <div id="sala-cheia" class="alerta oculto">
+        ⚠️ A sala está cheia. Tente mais tarde.
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA 2: Partida-->
+  <div id="tela-jogo" class="tela">
+
+    <header class="game-header">
+      <h1>♟ Damas Online</h1>
+      <div id="status-turno" class="status-turno">Carregando...</div>
+    </header>
+
+    <div class="game-wrapper">
+
+      <!-- Tabuleiro -->
+      <div id="board"></div>
+
+      <!-- Painel -->
+      <div class="panel">
+
+        <div class="player-card" id="card-p1">
+          <div class="pc-swatch p1"></div>
+          <div class="pc-info">
+            <span class="pc-nome" id="nome-p1">Jogador 1</span>
+            <span class="pc-label">peças: <strong id="count-p1">12</strong></span>
+          </div>
+          <div class="pc-badge" id="badge-p1">você</div>
+        </div>
+
+        <div class="vs-divider">VS</div>
+
+        <div class="player-card" id="card-p2">
+          <div class="pc-swatch p2"></div>
+          <div class="pc-info">
+            <span class="pc-nome" id="nome-p2">Jogador 2</span>
+            <span class="pc-label">peças: <strong id="count-p2">12</strong></span>
+          </div>
+          <div class="pc-badge" id="badge-p2">você</div>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-interromper">⏹ Interromper</button>
+          <button id="btn-reiniciar" class="oculto">↺ Nova partida</button>
+        </div>
+
+        <div class="legend">
+          <strong>Captura obrigatória.</strong><br>
+          Chegue na última fileira para virar <strong>♛ Dama</strong>.<br>
+          Damas movem em qualquer diagonal.
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay fim de jogo -->
+    <div id="overlay-fim" class="overlay oculto">
+      <div class="overlay-card">
+        <div class="overlay-icon" id="overlay-icon">🏆</div>
+        <div class="overlay-titulo" id="overlay-titulo">Fim de jogo!</div>
+        <div class="overlay-sub"   id="overlay-sub"></div>
+        <button id="btn-overlay-reiniciar">↺ Jogar de novo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socket.IO (servido automaticamente pelo servidor) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/client.js"></script>
+
+</body>
+</html>
