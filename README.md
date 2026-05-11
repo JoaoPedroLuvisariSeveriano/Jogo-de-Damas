@@ -5,6 +5,12 @@ Usa Node.js + Socket.IO. Sem banco de dados.
 
 ---
 
+## Apresentação
+
+- Link: https://prezi.com/view/NC3brSiykp3TW2fplSja/?referral_token=ODZ4iOlnB3FN
+
+---
+
 ## Pré-requisitos
 
 - [Node.js](https://nodejs.org/) versão 16 ou superior
