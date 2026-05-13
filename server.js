@@ -68,12 +68,13 @@ function getDirs(piece) {
 //  Peças normais: lógica original (1 passo)
 //  Damas: percorre toda a diagonal até encontrar obstáculo
 function getCaptures(grid, r, c) {
+  const TODAS_DIRS = [[-1,-1],[-1,1],[1,-1],[1,1]];
   const piece = grid[r][c];
   const owner = ownerOf(piece);
   const caps  = [];
   const dama  = isDama(piece);
 
-  for (const [dr,dc] of getDirs(piece)) {
+  for (const [dr,dc] of TODAS_DIRS) {
     if (dama) {
       // Dama: percorre a diagonal procurando 1 adversário seguido de casa vazia
       let foundEnemy = null;
